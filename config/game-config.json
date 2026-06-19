@@ -1,0 +1,29 @@
+{
+  "arenaWidth": 1400,
+  "arenaHeight": 1260,
+  "stonesPerPlayer": 4,
+  "stoneRadius": 28,
+  "target": {
+    "x": 700,
+    "y": 630,
+    "radius": 84,
+    "ringRadii": [84, 56, 28]
+  },
+  "launchZones": [
+    {
+      "x": 300,
+      "y": 1000
+    },
+    {
+      "x": 1100,
+      "y": 300
+    }
+  ],
+  "maxDragDistance": 210,
+  "velocityScale": 4.8,
+  "frictionPerSecond": 0.42,
+  "minSpeed": 8,
+  "wallBounce": 0.92,
+  "tickMs": 8.3333333333,
+  "maxSimSeconds": 12
+}

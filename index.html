@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curling Duel</title>
+    <link rel="stylesheet" href="/curling-duel/styles.css">
+</head>
+<body>
+    <div class="app-frame">
+        <div class="page-shell">
+            <aside class="side-panel">
+                <div class="hero-block">
+                    <h1>Curling Duel<span>.</span></h1>
+                </div>
+
+                <div class="card controls-card">
+                <label class="field">
+                    <span>Nickname</span>
+                    <input id="nickname" type="text" maxlength="20" placeholder="player_one">
+                </label>
+
+                <div class="button-row">
+                    <button id="joinButton" class="primary">Enter Lobby</button>
+                    <button id="rulesButton" class="ghost">Rules</button>
+                    <button id="disconnectButton" class="ghost">Disconnect</button>
+                </div>
+
+                <div class="button-row compact">
+                    <button id="pauseButton" class="ghost" disabled>Pause / Resume</button>
+                    <button id="restartButton" class="ghost" disabled>Request Restart</button>
+                </div>
+                </div>
+
+                <div class="card status-card">
+                    <h2>Match Status</h2>
+                    <p id="statusText">Load the page in two browser tabs and join the lobby.</p>
+                    <p id="subStatusText" class="muted">The first connected player starts the match.</p>
+                </div>
+
+                <div class="card scoreboard-card">
+                    <h2>Players</h2>
+                    <div id="playersPanel" class="players-panel"></div>
+                </div>
+
+                <div class="card notes-card">
+                    <h2>How To Play</h2>
+                    <ul>
+                        <li>Drag from your launch stone toward the target to set direction and power.</li>
+                        <li>Release the mouse to launch the stone.</li>
+                        <li>Wait until every stone fully stops before the next turn begins.</li>
+                        <li>Closest stone to the target center wins after all stones are used.</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="board-panel">
+                <div class="hud-row">
+                    <div class="hud-chip"><span>Room</span><strong id="roomId">Not connected</strong></div>
+                    <div class="hud-chip"><span>Turn</span><strong id="turnText">Waiting</strong></div>
+                    <div class="hud-chip"><span>Phase</span><strong id="phaseText">Menu</strong></div>
+                </div>
+
+                <div class="canvas-frame">
+                    <canvas id="gameCanvas" width="1400" height="1260"></canvas>
+                    <div id="boardOverlay" class="board-overlay">
+                        <div class="overlay-box">
+                            <h2 id="overlayTitle">Ready to play?</h2>
+                            <p id="overlayText">Enter a nickname and wait for another player to join.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <dialog id="rulesDialog" class="rules-dialog">
+        <form method="dialog">
+            <h2>Assignment Rules Coverage</h2>
+            <ul>
+                <li>Two-player WebSocket match with lobby and shared room.</li>
+                <li>Canvas rendering with external JSON configuration.</li>
+                <li>Drag-to-shoot aiming with visible force line.</li>
+                <li>Stone friction, wall bounces, and circle collisions.</li>
+                <li>Turn system, pause, restart voting, and disconnect handling.</li>
+            </ul>
+            <button class="primary close-button">Close</button>
+        </form>
+    </dialog>
+
+    <script src="/curling-duel/shared/game-rules.js"></script>
+    <script src="/curling-duel/app.js"></script>
+</body>
+</html>
